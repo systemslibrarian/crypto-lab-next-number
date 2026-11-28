@@ -12,7 +12,7 @@ concurrency:
 jobs:
   reviewed-artifact:
     name: Verify the reviewed site and its production files
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'c909e69db9f58f06030603f291cc48cca78adb82'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '5651c7f066af0ec4cab5a96c8f090e341fb5c279'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,7 +23,8 @@ jobs:
           persist-credentials: false
       - name: Require the reviewed revision and workflow-only changes
         run: |
-          test "$(git rev-parse HEAD^)" = "7a392d1b2157bcaae9c61cd3cb28082d86109d48"
+          test "$(git rev-parse HEAD^)" = "5651c7f066af0ec4cab5a96c8f090e341fb5c279"
+          test "$(git rev-parse HEAD^^)" = "7a392d1b2157bcaae9c61cd3cb28082d86109d48"
           git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml'
       - uses: actions/setup-node@v7
         with:
@@ -39,7 +40,7 @@ jobs:
         run: |
           set -eu -o pipefail
           actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = "00b8b430f62b38281c3666939f80f912a3277845a0c393e75089529c18f03cb6"
+          test "${actual%% *}" = "784376948451763190a14b775258a3ef943c7779f035de6dd9e271958c48c4d3"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
@@ -59,7 +60,7 @@ jobs:
         uses: actions/deploy-pages@v5
 
   build:
-    if: github.event_name != 'push' || github.ref != 'refs/heads/main' || github.event.before != 'c909e69db9f58f06030603f291cc48cca78adb82'
+    if: github.event_name != 'push' || github.ref != 'refs/heads/main' || github.event.before != '5651c7f066af0ec4cab5a96c8f090e341fb5c279'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
