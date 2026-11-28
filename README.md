@@ -8,7 +8,7 @@ Implements a four-digit toy LCG, Java SE 21 java.util.Random’s exact 48-bit re
 
 1. Guess the toy generator’s fourth output from its public recurrence.
 2. Recover Java’s internal state from two consecutive nextInt values by checking all 2^16 hidden low bits; optionally search 2^22 low bits after a next(26) pair.
-3. Recover a 512-bit LCG state from two truncated outputs with exact 2-D lattice reduction; measure 200 random multipliers.
+3. Recover a 512-bit LCG state from two truncated outputs with exact 2-D lattice reduction; measure 200 random odd multipliers, the invertible values modulo 2⁵¹². Boneh–Shoup Lemma 3.7 bounds bad values among all q multipliers. Its 98.4375% all-domain lower bound therefore does not transfer unchanged to this odd-only sample; without a sharper distribution result, the lemma alone gives the conservative 96.875% lower bound for the odd subset.
 4. Run the same next-bit predictor interface against toy, Java, lattice, and ChaCha20 and inspect the Wilson interval.
 5. Count ones and runs in a fixed 1,000-bit sample. Compare each count with its own central 99% interval under independent fair bits. Ones follow Binomial(1000, ½). Runs equal one plus Binomial(999, ½).
 

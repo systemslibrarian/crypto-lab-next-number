@@ -38,6 +38,18 @@ test('512-bit lattice predictions reproduce the rendered independent continuatio
  expect(m![6].split(', ').map(BigInt)).toEqual(future);
 });
 
+test('multiplier trial states its odd-only sampling domain and theorem boundary', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.getByRole('button', { name: 'Try 200 random odd multipliers' })).toBeVisible();
+  await page.getByRole('button', { name: 'Try 200 random odd multipliers' }).click();
+  const output = page.locator('#lattice-out');
+  await expect(output).toContainText('random odd-multiplier trials', { timeout: 120000 });
+  await expect(output).toContainText('invertible modulo 2⁵¹²');
+  await expect(output).toContainText('98.4375% lower bound ranges over all multipliers');
+  await expect(output).toContainText('conservative 96.875% lower bound');
+  await expect(output).toContainText('Neither percentage guarantees this 200-trial sample');
+});
+
 test('chance-rate interpretation follows the displayed interval for the same generator', async ({ page }) => {
   await page.addInitScript(() => {
     class SampleWorker {
