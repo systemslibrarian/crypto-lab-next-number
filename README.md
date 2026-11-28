@@ -10,7 +10,7 @@ Implements a four-digit toy LCG, Java SE 21 java.util.Random’s exact 48-bit re
 2. Recover Java’s internal state from two consecutive nextInt values by checking all 2^16 hidden low bits; optionally search 2^22 low bits after a next(26) pair.
 3. Recover a 512-bit LCG state from two truncated outputs with exact 2-D lattice reduction; measure 200 random multipliers.
 4. Run the same next-bit predictor interface against toy, Java, lattice, and ChaCha20 and inspect the Wilson interval.
-5. Observe simple frequency and run checks pass on a pinned Java seed even while the next outputs are predicted.
+5. Count ones and runs in a fixed 1,000-bit sample. Compare each count with its own central 99% interval under independent fair bits. Ones follow Binomial(1000, ½). Runs equal one plus Binomial(999, ½).
 
 ## When to Use It
 
@@ -49,7 +49,7 @@ npm run test:a11y
 npm run test:mutations
 ```
 
-9 unit tests with pinned OpenJDK 21 nextInt/nextDouble sequences, a Java state recovery, 40-bit lattice instances cross-checked against exhaustive enumeration, and RFC 8439 ChaCha20 block and two-block ciphertext output; browser claims rederive the displayed prediction. The replayable mutation harness contains 4 concrete source patches. Each run first passes its named baseline test, requires a non-empty diff, a successful build and changed JavaScript bundle hash, then requires the owning test to fail and restores the original hash. The Playwright suite scans reachable desktop and mobile states for WCAG 2.1 A/AA issues and independently rederives displayed claims. GitHub Actions runs unit tests, production build and browser gate before deploying; it also gates Dependabot pull requests, groups minor/patch npm updates and dispatches a deploy after an automated merge.
+Unit tests cover the exact reference intervals, pinned OpenJDK 21 nextInt/nextDouble sequences, a Java state recovery, 40-bit lattice instances cross-checked against exhaustive enumeration, and RFC 8439 ChaCha20 block and two-block ciphertext output; browser claims rederive the displayed prediction. The replayable mutation harness contains 4 concrete source patches. Each run first passes its named baseline test, requires a non-empty diff, a successful build and changed JavaScript bundle hash, then requires the owning test to fail and restores the original hash. The Playwright suite scans reachable desktop and mobile states for WCAG 2.1 A/AA issues and independently rederives displayed claims. GitHub Actions runs unit tests, production build and browser gate before deploying; it also gates Dependabot pull requests, groups minor/patch npm updates and dispatches a deploy after an automated merge.
 
 ## Performance
 
