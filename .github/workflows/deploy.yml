@@ -12,20 +12,21 @@ concurrency:
 jobs:
   reviewed-artifact:
     name: Verify the reviewed site and its production files
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'bfd055ef9ce049c2f25e00141dbfd2eb44a99d14'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '5bedc76c6062c405c250e1fedb7126a0be616784'
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 3
+          fetch-depth: 4
           persist-credentials: false
       - name: Require the reviewed revision and workflow-only changes
         run: |
-          test "$(git rev-parse HEAD^)" = "bfd055ef9ce049c2f25e00141dbfd2eb44a99d14"
-          test "$(git rev-parse HEAD^^)" = "5651c7f066af0ec4cab5a96c8f090e341fb5c279"
-          test "$(git rev-parse HEAD^^^)" = "7a392d1b2157bcaae9c61cd3cb28082d86109d48"
+          test "$(git rev-parse HEAD^)" = "5bedc76c6062c405c250e1fedb7126a0be616784"
+          test "$(git rev-parse HEAD^^)" = "bfd055ef9ce049c2f25e00141dbfd2eb44a99d14"
+          test "$(git rev-parse HEAD^^^)" = "5651c7f066af0ec4cab5a96c8f090e341fb5c279"
+          test "$(git rev-parse HEAD^^^^)" = "7a392d1b2157bcaae9c61cd3cb28082d86109d48"
           git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml'
       - uses: actions/setup-node@v7
         with:
@@ -61,7 +62,7 @@ jobs:
         uses: actions/deploy-pages@v5
 
   build:
-    if: github.event_name != 'push' || github.ref != 'refs/heads/main' || github.event.before != 'bfd055ef9ce049c2f25e00141dbfd2eb44a99d14'
+    if: github.event_name != 'push' || github.ref != 'refs/heads/main' || github.event.before != '5bedc76c6062c405c250e1fedb7126a0be616784'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
