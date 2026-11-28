@@ -12,7 +12,7 @@ concurrency:
 jobs:
   reviewed-artifact:
     name: Verify the reviewed site and its production files
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '8c138df33d7ec427bb67b5d41c78d094abccdad8'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'c909e69db9f58f06030603f291cc48cca78adb82'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,7 +23,7 @@ jobs:
           persist-credentials: false
       - name: Require the reviewed revision and workflow-only changes
         run: |
-          test "$(git rev-parse HEAD^)" = "eed1e13f2435c81c285fbe5702895661baa9d286"
+          test "$(git rev-parse HEAD^)" = "7a392d1b2157bcaae9c61cd3cb28082d86109d48"
           git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml'
       - uses: actions/setup-node@v7
         with:
@@ -32,14 +32,14 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Run the correction checks
         run: |
-          npx --no-install vitest run src/sampleBands.test.ts
+          npx --no-install vitest run src/sampleBands.test.ts src/latticeSample.test.ts
       - run: npm run build
       - name: Match every production file to the tested build
         working-directory: dist
         run: |
           set -eu -o pipefail
           actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = "ff18914da79807321e2d0e50e70ac9d275c740993e71c8c95c0670a4f4b5b058"
+          test "${actual%% *}" = "00b8b430f62b38281c3666939f80f912a3277845a0c393e75089529c18f03cb6"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
@@ -59,7 +59,7 @@ jobs:
         uses: actions/deploy-pages@v5
 
   build:
-    if: github.event_name != 'push' || github.ref != 'refs/heads/main' || github.event.before != '8c138df33d7ec427bb67b5d41c78d094abccdad8'
+    if: github.event_name != 'push' || github.ref != 'refs/heads/main' || github.event.before != 'c909e69db9f58f06030603f291cc48cca78adb82'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
