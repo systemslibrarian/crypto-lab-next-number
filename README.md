@@ -12,6 +12,21 @@ Implements a four-digit toy LCG, Java SE 21 java.util.Random’s exact 48-bit re
 4. Run the same next-bit predictor interface against toy, Java, lattice, and ChaCha20 and inspect the Wilson interval.
 5. Count ones and runs in a fixed 1,000-bit sample. Compare each count with its own central 99% interval under independent fair bits. Ones follow Binomial(1000, ½). Runs equal one plus Binomial(999, ½).
 
+## Attack Challenge
+
+Students write their own predictor in JavaScript, in the shared Crypto Lab
+student runner (`crypto-lab-hidden-bit`, pinned at a reviewed commit). Each game
+shows the program two outputs of a freshly seeded generator; it wins only by
+naming the third exactly.
+
+- **Toy decimal generator:** applying the public rule wins every game.
+- **java.util.Random:** a 2^16 search of the hidden low bits wins all but about
+  1 game in 65,000; the toy rule scores 0.
+- **ChaCha20 control:** both programs score 0.
+
+The game, the predictions and the checker's 14 tested mutations are in
+[docs/attack-challenge.md](docs/attack-challenge.md).
+
 ## When to Use It
 
 Use this to study the exact mechanism and its failure boundary. Do not use the toy implementation, keys or protocols in a deployed security system.

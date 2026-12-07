@@ -40,7 +40,20 @@ jobs:
       - uses: actions/setup-node@v7
         with: {node-version: 22, cache: npm}
       - run: npm ci
+      - name: Reviewed shared runner pin policy
+        run: |
+          node --test tests/runner-pin.node.mjs
+          node scripts/check-runner-pin.mjs
       - run: npm test
+      - name: Student challenge scorer and game mutations
+        run: npm run test:student-mutations
+      - name: Upload student challenge mutation evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: student-challenge-mutations
+          path: test-results/student-challenge-mutations.json
+          if-no-files-found: ignore
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:a11y

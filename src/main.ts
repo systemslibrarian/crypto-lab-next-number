@@ -7,6 +7,7 @@ import {Q,W,advance,output,randomBelow} from './gen/lcg';
 import {recoverLcg} from './attack/lattice2d';
 import {verifyLcg} from './verify/verify';
 import type {GameResult,Kind} from './game/nextBit';
+import { mountNextChallenge } from './student-challenge';
 
 const root=document.querySelector<HTMLElement>('#exhibit')!;
 root.innerHTML=`
@@ -89,3 +90,4 @@ function frequency() {
   output.textContent = `OpenJDK-compatible seed 42 · 1,000 nextInt low bits: ${ones} ones (reference ${onesBand.low}–${onesBand.high}), ${runs} runs (reference ${runsBand.low}–${runsBand.high}). ${verdict}`;
 }
 drawToy();resetJava();frequency();
+mountNextChallenge(document.querySelector<HTMLElement>('#app')!);

@@ -17,3 +17,10 @@ html{background-color:var(--background);color:var(--text)}body{margin:0;backgrou
 .scripture-footer{border-top:1px solid var(--border);color:var(--text-dim);text-align:center;padding:1.5rem 1rem}
 @media(max-width:640px){.cl-hero{flex-direction:column}.cl-hero-main{flex-basis:auto;min-width:0}.cl-hero-why{flex-basis:auto;width:100%;box-sizing:border-box}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Student Attack Challenge: the runner reads --student-* tokens; map them onto this lab's palette.
+   It sits after <main>, outside #app's rules, so it takes #app's width here. */
+#attack-challenge.student-workspace{--student-bg:var(--background);--student-bg-raised:var(--surface);--student-surface:var(--surface);--student-surface-2:#07121b;--student-surface-3:var(--background);--student-border:var(--border);--student-border-strong:var(--border);--student-text:var(--text);--student-text-dim:var(--text-dim);--student-text-muted:var(--text-dim);--student-accent:var(--accent);--student-accent-hover:#8cefdc;--student-accent-ink:#101923;--student-neutral:var(--text-dim);--student-neutral-bg:#07121b;--student-warning:#e4c36b;--student-warning-bg:var(--background);--student-alarm:var(--alarm);--student-alarm-bg:var(--background);--student-alarm-ink:var(--alarm);--student-ok:var(--good);--student-ok-bg:var(--background);--student-ok-ink:var(--good);--student-mono:ui-monospace,SFMono-Regular,Consolas,monospace;--student-display:system-ui,sans-serif;width:min(1160px,calc(100% - 2rem));box-sizing:border-box;margin:0 auto 3rem;padding:1.25rem;border:1px solid var(--border);border-radius:14px;background:var(--surface);min-width:0}
+/* The lab's gate fails on inconclusive contrast, and axe cannot decide text over the runner's
+   gradient select arrow. Use the native arrow over a solid background instead. */
+#attack-challenge.student-workspace select{appearance:auto;background-image:none}
