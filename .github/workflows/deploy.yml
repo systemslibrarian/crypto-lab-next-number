@@ -76,13 +76,28 @@ jobs:
     runs-on: ubuntu-latest
     permissions: {contents: write, pull-requests: write, actions: write}
     steps:
+      # Execute the policy from the trusted base, never the proposed PR tree.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
       - id: meta
         uses: dependabot/fetch-metadata@v3
+      - name: Keep the shared classroom runner on its reviewed pin
+        id: runner_pin
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "$HEAD_SHA"
+          node scripts/check-runner-pin.mjs --base "$BASE_SHA" --head "$HEAD_SHA" >> "$GITHUB_OUTPUT"
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       - name: Merge after the same complete gate and dispatch
-        if: steps.meta.outputs.update-type != 'version-update:semver-major'
+        if: steps.meta.outputs.update-type != 'version-update:semver-major' && steps.runner_pin.outputs.unchanged == 'true'
         run: |
           for attempt in 1 2 3; do
-            gh pr merge --squash --delete-branch "$PR_URL" && merged=1 && break
+            gh pr merge --squash --delete-branch --match-head-commit "$HEAD_SHA" "$PR_URL" && merged=1 && break
             sleep 15
           done
           [ -n "$merged" ] || { echo "::warning::gate passed, merge did not land"; exit 0; }
@@ -94,4 +109,5 @@ jobs:
           gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
