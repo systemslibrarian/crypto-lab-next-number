@@ -4,6 +4,10 @@ import {expect,test,type Page} from '@playwright/test';
 
 const WCAG=['wcag2a','wcag2aa','wcag21a','wcag21aa'];
 async function scan(page:Page){
+  // The sticky top bar covers whatever has scrolled under it, and axe 4.14 leaves text behind it
+  // undecided (bgOverlap) instead of measuring it. That is the scroll position, not the colours:
+  // scan from the top, where nothing sits under the bar.
+  await page.evaluate(()=>window.scrollTo(0,0));
   await expect(page.locator('main#app h1')).toHaveCount(1);
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
   expect(overflow,'WCAG 1.4.10: no horizontal scroll at viewport width').toBe(false);
