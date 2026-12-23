@@ -72,12 +72,6 @@ All runs are local to the browser. Work figures shown in the page are either act
 - [Java SE 21 Random API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Random.html)
 - [RFC 8439](https://www.rfc-editor.org/rfc/rfc8439)
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -107,3 +101,9 @@ The page and this list share `src/reading.json`, and the related demos below sha
 - [Lattice Gentle](https://systemslibrarian.github.io/crypto-lab-lattice-gentle/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

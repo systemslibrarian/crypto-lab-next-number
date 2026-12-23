@@ -129,11 +129,23 @@
   })();
 </script>
 
+<div class="page-column">
 <main id="app" tabindex="-1">
 <header class="cl-hero" role="group">
   <div class="cl-hero-main"><h1 class="cl-hero-title">Next Number</h1><p class="cl-hero-sub">Next-bit unpredictability · LCG prediction · java.util.Random</p><p class="cl-hero-desc">Predict a generator’s future from observed outputs and test the same guess against ChaCha20.</p></div>
   <aside class="cl-hero-why" aria-label="Why it matters"><span class="cl-hero-why-label">WHY IT MATTERS</span><p class="cl-hero-why-text">Simulation generators can look random while revealing future tokens. A cryptographic generator must resist prediction, not merely pass visual checks.</p></aside>
 </header>
+<p class="challenge-callout"><a href="#attack-challenge">🎯 Challenge — write your own predictor in JavaScript and measure it →</a></p>
+<nav class="exhibit-strip" aria-label="Exhibits">
+  <ol role="list">
+    <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Guess the fourth number</a></li>
+    <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Hide sixteen bits: java.util.Random</a></li>
+    <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Too many hidden bits to enumerate</a></li>
+    <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> The next-bit game</a></li>
+    <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Looks random, and predictable</a></li>
+    <li><a class="exhibit-strip-item" href="#attack-challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
+  </ol>
+</nav>
 <div id="exhibit"></div>
 </main>
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -169,5 +181,6 @@
 <!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer"><p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p></footer>
+</div>
 <script type="module" src="/src/main.ts"></script>
 </body></html>
