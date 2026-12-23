@@ -1,0 +1,7 @@
+[
+  { "id": "good-randomness", "title": "Good Randomness" },
+  { "id": "entropy-collapse", "title": "Entropy Collapse" },
+  { "id": "drbg-arena", "title": "DRBG Arena" },
+  { "id": "chacha20-stream", "title": "ChaCha20 Stream" },
+  { "id": "lattice-gentle", "title": "Lattice Gentle" }
+]

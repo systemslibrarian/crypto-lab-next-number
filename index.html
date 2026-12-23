@@ -140,13 +140,33 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and implementation references for the components named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Next-bit unpredictability.</strong> M. Blum, S. Micali. How to Generate Cryptographically Strong Sequences of Pseudorandom Bits. SIAM Journal on Computing 13(4), pp. 850–864, 1984. <a href="https://doi.org/10.1137/0213053" target="_blank" rel="noopener noreferrer">doi:10.1137/0213053</a>. Asks for bits that no efficient strategy predicts with better than a 50–50 chance, and builds a generator whose next-bit prediction is as hard as computing discrete logarithms; Exhibit 4’s next-bit game measures one predictor against that demand.</li>
+      <li><strong>Predicting congruential generators with secret parameters.</strong> J. Boyar. Inferring Sequences Produced by Pseudo-Random Number Generators. Journal of the ACM 36(1), pp. 129–141, 1989. <a href="https://doi.org/10.1145/58562.59305" target="_blank" rel="noopener noreferrer">doi:10.1145/58562.59305</a>. Gives efficient algorithms that infer the sequence of a linear congruential generator, and of other congruential generators, even when the coefficients and the modulus are unknown; in Exhibit 1 and the toy Challenge the rule is public, so predicting it needs no inference at all.</li>
+      <li><strong>Congruential generators that hide low-order bits.</strong> J. Boyar. Inferring Sequences Produced by a Linear Congruential Generator Missing Low-Order Bits. Journal of Cryptology 1(3), pp. 177–184, 1989. <a href="https://doi.org/10.1007/bf02252875" target="_blank" rel="noopener noreferrer">doi:10.1007/bf02252875</a>. Treats the prediction of a linear congruential generator whose outputs omit the low-order bits of each state, as java.util.Random’s nextInt omits 16 of its 48 state bits in Exhibit 2 and the Java Challenge.</li>
+      <li><strong>Lattice attack on truncated congruential generators.</strong> J. Håstad, A. Shamir. The Cryptographic Security of Truncated Linearly Related Variables. STOC 1985, pp. 356–362, 1985. <a href="https://doi.org/10.1145/22145.22184" target="_blank" rel="noopener noreferrer">doi:10.1145/22145.22184</a>. Gives a polynomial-time algorithm that recovers variables from some of their bits and known linear relations between them, and uses it to break linear congruential generators with truncated outputs: the problem Exhibit 3 solves with exact 2-D lattice reduction for a 512-bit generator.</li>
+      <li><strong>Seed recovery for a popular congruential generator.</strong> C. Bouillaguet, F. Martinez, J. Sauvage. Practical Seed-Recovery for the PCG Pseudo-Random Number Generator. IACR Transactions on Symmetric Cryptology 2020(3), pp. 175–196, 2020. <a href="https://doi.org/10.46586/tosc.v2020.i3.175-196" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2020.i3.175-196</a>. Recovers the hidden parameters and successive internal states of PCG, the default generator of NumPy, from 512 bytes of output, with a guess-and-determine search that solves many closest-vector problems on a very small lattice; the lattice idea of Exhibit 3 against a generator in wide use.</li>
+      <li><strong>Predictable output that passes randomness tests.</strong> M. Goll, S. Gueron. Randomness Tests in Hostile Environments. IEEE Transactions on Dependable and Secure Computing 15(2), pp. 289–294, 2018. <a href="https://doi.org/10.1109/tdsc.2016.2537799" target="_blank" rel="noopener noreferrer">doi:10.1109/tdsc.2016.2537799</a>. Builds deterministic 128-bit sequences confined to 2^29 possible values that still pass the DIEHARD battery and the NIST Statistical Test Suite, and proposes a way to detect them; Exhibit 5 makes the same point with two simple counts on Java output.</li>
       <li><strong>ChaCha20 control construction.</strong> Y. Nir, A. Langley. ChaCha20 and Poly1305 for IETF Protocols. RFC 8439, 2018. <a href="https://doi.org/10.17487/RFC8439" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8439</a>. The ChaCha20 specification used by the separate random-number control.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-good-randomness/">Good Randomness</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-entropy-collapse/">Entropy Collapse</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-drbg-arena/">DRBG Arena</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-chacha20-stream/">ChaCha20 Stream</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-lattice-gentle/">Lattice Gentle</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer"><p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p></footer>
 <script type="module" src="/src/main.ts"></script>
