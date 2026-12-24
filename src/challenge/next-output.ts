@@ -1,5 +1,6 @@
 /**
- * Next-output challenge for the student Attack Challenge (GAME-SEARCH).
+ * Next-output game for the Python Challenge (GAME-SEARCH). python/oracle.py is the
+ * take-home kit's version of the same game, with the same words.
  *
  * Each game seeds a generator freshly. The program sees the first two outputs
  * and must return the third exactly.
@@ -82,7 +83,7 @@ export async function createNextChallenge(generator: Generator, platform: NextPl
       outputs: async (raw: unknown) => {
         checkOpen();
         try {
-          if (raw !== null) throw new TypeError('Call outputs(null).');
+          if (raw !== null) throw new TypeError('Call outputs(None).');
           if (used >= 1) throw new RangeError('This game shows its outputs once.');
           used += 1;
         } catch (error) {
@@ -92,8 +93,8 @@ export async function createNextChallenge(generator: Generator, platform: NextPl
         try {
           await Promise.resolve();
           checkOpen();
-          transcript.push({ method: 'outputs', input: 'null', output: `${first}, ${second}` });
-          return { outputs: [first, second] };
+          transcript.push({ method: 'outputs', input: 'None', output: `${first}, ${second}` });
+          return { generator, outputs: [first, second] };
         } finally {
           pending -= 1;
         }

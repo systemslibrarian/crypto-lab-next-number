@@ -3,6 +3,24 @@ import { auditControlNames, formatControlNameFailures } from './control-names';
 import {expect,test,type Page} from '@playwright/test';
 
 const WCAG=['wcag2a','wcag2aa','wcag21a','wcag21aa'];
+
+// The shared Challenge panel shows its state with an icon, words and a colour. Until the first run two icons are
+// the single symbol ○, and axe never decides contrast for text that is only symbols (messageKey nonBmp). So this
+// gate measures those two itself, against the 4.5:1 that text needs, and accepts no other undecided node.
+const SYMBOL_ICONS=['#student-state-icon','#student-trial-icon'];
+async function symbolContrast(page:Page,selector:string):Promise<number>{
+  return page.locator(selector).evaluate((node)=>{
+    const context=Object.assign(document.createElement('canvas'),{width:1,height:1}).getContext('2d',{willReadFrequently:true})!;
+    const pixel=(colour:string)=>{context.clearRect(0,0,1,1);context.fillStyle=colour;context.fillRect(0,0,1,1);return [...context.getImageData(0,0,1,1).data]};
+    let behind:Element|null=node,back=pixel('transparent');
+    while(behind&&back[3]===0){back=pixel(getComputedStyle(behind).backgroundColor);behind=behind.parentElement}
+    const ink=pixel(getComputedStyle(node).color);
+    if(ink[3]!==255||back[3]!==255)throw new Error('the icon or its background is see-through');
+    const light=(p:number[])=>{const [r,g,b]=p.slice(0,3).map(v=>{const c=v/255;return c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4});return 0.2126*r+0.7152*g+0.0722*b};
+    const [a,b]=[light(ink),light(back)].sort((x,y)=>y-x);
+    return (a+0.05)/(b+0.05);
+  });
+}
 async function scan(page:Page){
   // The sticky top bar covers whatever has scrolled under it, and axe 4.14 leaves text behind it
   // undecided (bgOverlap) instead of measuring it. That is the scroll position, not the colours:
@@ -13,7 +31,15 @@ async function scan(page:Page){
   expect(overflow,'WCAG 1.4.10: no horizontal scroll at viewport width').toBe(false);
   const result=await new AxeBuilder({page}).withTags(WCAG).analyze();
   expect(result.violations.map(v=>`${v.id}: ${v.nodes.map(n=>n.target.join(',')).join('; ')}`)).toEqual([]);
-  expect(result.incomplete.filter(v=>WCAG.some(t=>v.tags.includes(t))).map(v=>`${v.id}: ${v.nodes.map(n=>n.target.join(',')).join('; ')}`),'axe must decide WCAG checks, not leave inconclusive contrast').toEqual([]);
+  const undecided:string[]=[];
+  for(const rule of result.incomplete.filter(v=>WCAG.some(t=>v.tags.includes(t))))for(const node of rule.nodes){
+    const target=node.target.join(',');
+    const keys=node.any.map(check=>(check.data as {messageKey?:string}|null)?.messageKey);
+    if(rule.id==='color-contrast'&&SYMBOL_ICONS.includes(target)&&keys.length>0&&keys.every(key=>key==='nonBmp')){
+      expect(await symbolContrast(page,target),`${target}: measured contrast`).toBeGreaterThanOrEqual(4.5);
+    }else undecided.push(`${rule.id}: ${target}`);
+  }
+  expect(undecided,'axe must decide WCAG checks, not leave inconclusive contrast').toEqual([]);
   const best=await new AxeBuilder({page}).withRules(['region','landmark-one-main']).analyze();
   expect(best.violations.map(v=>v.id)).toEqual([]);
   // axe's `label` rule accepts a bare `placeholder` as an accessible name, so a

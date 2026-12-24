@@ -1,20 +1,27 @@
-# Attack Challenge: predict the next output
+# Challenge: predict the next output
 
-Worksheet for instructors and students. The challenge is the **Attack Challenge**
+Worksheet for instructors and students. The Challenge is the last
 section after the exhibits on the live page. It runs in the shared Crypto Lab
-student runner (`crypto-lab-hidden-bit`), pinned at a reviewed commit.
+Challenge panel (`crypto-lab-hidden-bit`), pinned at a reviewed commit. Students
+write Python. The same game is in the take-home kit (`python/`), which the page
+offers as a ZIP.
+
+**Old JavaScript programs.** The Challenge took JavaScript until the end of December
+2026. A program saved from then no longer runs on the page and has to be rewritten
+in Python. The kit's guide, `python/README.md`, shows the main steps side by side.
 
 ## The game
 
 This is a prediction game, scored exactly.
 
 1. Each game seeds the generator freshly from `crypto.getRandomValues`.
-2. The program calls `outputs(null)` once and receives the first two outputs.
+2. The program is `def predict(scenario) -> int:`. It calls `scenario.outputs(None)`
+   once and receives a dict: `generator` (`"toy"`, `"java"` or `"chacha"`) and
+   `outputs`, a list with the first two outputs.
 3. It returns one integer, and **wins if it equals the third output.**
 
-The answer must be an ordinary JavaScript Number from −2147483648 to
-2147483647; a BigInt has to be converted with `Number(...)` first. A wrong type,
-a second `outputs` call, an error in the program or a game longer than 2 seconds
+The answer must be a whole number from −2147483648 to 2147483647. A wrong type, a
+second `outputs` call, an error in the program or a game longer than 4 seconds
 stops the batch. That game is recorded as an error, not as a loss.
 
 | Exercise | Generator | What one output shows |
@@ -27,7 +34,7 @@ stops the batch. That game is recorded as an error, not as a loss.
 
 | Program | Exercise | Predicted success |
 |---|---|---|
-| Apply the rule: (21·b + 7) mod 10000 | Toy | 1 |
+| Apply the rule: (21·second + 7) mod 10000 | Toy | 1 |
 | Same program | Java | 0 |
 | Search the 2^16 hidden low bits | Java | 1: only the true low bits reproduce the second output |
 | Either program | ChaCha20 | 0, up to about 2^−32 per game |
@@ -58,8 +65,8 @@ which no batch can establish.
 - **One state for each pair of Java outputs.** All 65,535 possible differences
   of the hidden bits are checked; none gives the same second output.
 - **Fresh randomness.** Every game draws its seed from `crypto.getRandomValues`.
-- **What the program sees.** It sees only the first two outputs, and only the
-  third is scored.
+- **What the program sees.** It sees only the generator's name and the first two
+  outputs, and only the third is scored.
 - **The result shown after a game.** Its title, its text, the list of calls and
   the exported record match what happened.
 - **The rules.** There is one `outputs` call, and failures are sticky. Answers
@@ -67,6 +74,11 @@ which no batch can establish.
 - **The worked programs.** They meet the predictions on seeded games. The toy
   rule wins from all 10,000 starting states, and the starter wins from none.
 
-`npm run test:student-mutations` applies 18 mutations to the challenger. Each
+`src/challenge/python-kit.test.ts` holds the page and the kit together: the same
+starter and solutions, the same messages, and the same outputs for the draws in
+`python/fixtures/next-output.json`, which were computed outside the lab. It also
+runs the kit's own tests, where the Python programs meet the same predictions.
+
+`npm run test:student-mutations` applies 20 mutations to the challenger. Each
 must be caught by its named owning assertion. The evidence is in
 `docs/evidence/student-challenge-mutations.json` and in each CI run's artifact.

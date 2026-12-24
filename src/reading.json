@@ -21,7 +21,7 @@
     "catalogId": "CL17464",
     "checkedUtc": "2026-12-23",
     "label": "Congruential generators that hide low-order bits",
-    "note": "Treats the prediction of a linear congruential generator whose outputs omit the low-order bits of each state, as java.util.Random’s nextInt omits 16 of its 48 state bits in Exhibit 2 and the Java Challenge."
+    "note": "Predicts a linear congruential generator whose multiplier, increment and modulus are secret, when each output leaves out only a few low-order bits of the state (a number that grows like log log of the modulus). java.util.Random’s nextInt in Exhibit 2 and the Java Challenge leaves out 16 of 48 bits, more than this theorem covers, but Java’s constants are public, so a program can simply try them all."
   },
   {
     "citation": "J. Håstad, A. Shamir. The Cryptographic Security of Truncated Linearly Related Variables. STOC 1985, pp. 356–362, 1985.",

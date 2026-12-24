@@ -19,12 +19,14 @@ html{background-color:var(--background);color:var(--text)}body{margin:0;backgrou
 @media(max-width:640px){.cl-hero{flex-direction:column}.cl-hero-main{flex-basis:auto;min-width:0}.cl-hero-why{flex-basis:auto;width:100%;box-sizing:border-box}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-/* Student Attack Challenge: the runner reads --student-* tokens; map them onto this lab's palette.
+/* Python Challenge: the runner reads --student-* tokens; map them onto this lab's palette.
    It sits after <main>, outside #app's rules, as the last exhibit of the page column. */
-#attack-challenge.student-workspace{--student-bg:var(--background);--student-bg-raised:var(--surface);--student-surface:var(--surface);--student-surface-2:#07121b;--student-surface-3:var(--background);--student-border:var(--border);--student-border-strong:var(--border);--student-text:var(--text);--student-text-dim:var(--text-dim);--student-text-muted:var(--text-dim);--student-accent:var(--accent);--student-accent-hover:#8cefdc;--student-accent-ink:#101923;--student-neutral:var(--text-dim);--student-neutral-bg:#07121b;--student-warning:#e4c36b;--student-warning-bg:var(--background);--student-alarm:var(--alarm);--student-alarm-bg:var(--background);--student-alarm-ink:var(--alarm);--student-ok:var(--good);--student-ok-bg:var(--background);--student-ok-ink:var(--good);--student-mono:ui-monospace,SFMono-Regular,Consolas,monospace;--student-display:system-ui,sans-serif;box-sizing:border-box;margin:1.2rem 0 0;padding:1.25rem;border:1px solid var(--border);border-radius:14px;background:var(--surface);min-width:0}
+#challenge.student-workspace{--student-bg:var(--background);--student-bg-raised:var(--surface);--student-surface:var(--surface);--student-surface-2:#07121b;--student-surface-3:var(--background);--student-border:var(--border);--student-border-strong:var(--border);--student-text:var(--text);--student-text-dim:var(--text-dim);--student-text-muted:var(--text-dim);--student-accent:var(--accent);--student-accent-hover:#8cefdc;--student-accent-ink:#101923;--student-neutral:var(--text-dim);--student-neutral-bg:#07121b;--student-warning:#e4c36b;--student-warning-bg:var(--background);--student-alarm:var(--alarm);--student-alarm-bg:var(--background);--student-alarm-ink:var(--alarm);--student-ok:var(--good);--student-ok-bg:var(--background);--student-ok-ink:var(--good);--student-mono:ui-monospace,SFMono-Regular,Consolas,monospace;--student-display:system-ui,sans-serif;box-sizing:border-box;margin:1.2rem 0 0;padding:1.25rem;border:1px solid var(--border);border-radius:14px;background:var(--surface);min-width:0}
 /* The lab's gate fails on inconclusive contrast, and axe cannot decide text over the runner's
    gradient select arrow. Use the native arrow over a solid background instead. */
-#attack-challenge.student-workspace select{appearance:auto;background-image:none}
+#challenge.student-workspace select{appearance:auto;background-image:none}
+/* Python depends on indentation: keep each line whole and let the code box scroll sideways. */
+#challenge #student-code,#challenge .student-reference-code:not(#student-output){white-space:pre;overflow-wrap:normal;overflow-x:auto}
 
 
 /* Challenge callout, under the hero. */
@@ -88,7 +90,7 @@ html{background-color:var(--background);color:var(--text)}body{margin:0;backgrou
 }
 /* A jump from the strip lands the exhibit's top just under the sticky top bar. */
 #exhibit > section[id],
-#attack-challenge { scroll-margin-top: 5rem; }
+#challenge { scroll-margin-top: 5rem; }
 
 /* The end of the page: Further reading, Related demos and the verse, outside <main> in the same column. */
 #further-reading,

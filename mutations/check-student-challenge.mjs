@@ -1,5 +1,5 @@
 /**
- * Student Attack Challenge: every mutation below breaks the CHALLENGER or the
+ * Python Challenge: every mutation below breaks the CHALLENGER or the
  * CHECKER (never the display), and each must be caught by a named owning
  * assertion in an executed test. Syntax, import and unrelated runtime failures
  * do not count. Adapted from crypto-lab-nonce-collision's runner of the same
@@ -27,12 +27,14 @@ const owners = {
   "scorer accepts every answer": "shows the first two outputs and scores only the third",
   "scores the second output": "shows the first two outputs and scores only the third",
   "shows the scored output": "shows the first two outputs and scores only the third",
+  "shows all three outputs": "shows the first two outputs and scores only the third",
   "biased toy seed": "draws a uniform toy seed by rejection and steps the exhibit\u2019s rule",
   "toy third output steps from the wrong state": "draws a uniform toy seed by rejection and steps the exhibit\u2019s rule",
   "Java seed of 40 bits": "gives three consecutive nextInt() values from a 48-bit seed",
   "ChaCha20 words read big-endian": "gives the first three little-endian words of RFC 8439 ChaCha20",
   "ChaCha20 under a fixed nonce": "gives the first three little-endian words of RFC 8439 ChaCha20",
   "second outputs call permitted": "shows outputs once, refuses other arguments, and the failure is fatal",
+  "outputs called with another argument": "shows outputs once, refuses other arguments, and the failure is fatal",
   "forgotten sticky failure": "shows outputs once, refuses other arguments, and the failure is fatal",
   "answer above int32 accepted": "accepts only an int32 answer",
   "fractional answer accepted": "accepts only an int32 answer",
@@ -48,13 +50,15 @@ const owners = {
 const mutations = [
   ["scorer accepts every answer", [[C, "const won = guess === third;", "const won = guess === third || guess !== third;"]]],
   ["scores the second output", [[C, "const won = guess === third;", "const won = guess === second;"]]],
-  ["shows the scored output", [[C, "return { outputs: [first, second] };", "return { outputs: [second, third] };"]]],
+  ["shows the scored output", [[C, "return { generator, outputs: [first, second] };", "return { generator, outputs: [second, third] };"]]],
+  ["shows all three outputs", [[C, "return { generator, outputs: [first, second] };", "return { generator, outputs: [first, second, third] };"]]],
   ["biased toy seed", [[C, "if (v < 60000) return v % 10000;", "return v % 10000;"]]],
   ["toy third output steps from the wrong state", [[C, "return [s1, s2, toyNext(s2)];", "return [s1, s2, toyNext(s1)];"]]],
   ["Java seed of 40 bits", [[C, "const seed = fresh(platform, 6).reduce(", "const seed = fresh(platform, 6).subarray(1).reduce("]]],
   ["ChaCha20 words read big-endian", [[C, "stream.getInt32(8, true)", "stream.getInt32(8, false)"]]],
   ["ChaCha20 under a fixed nonce", [[C, "chachaBytes(fresh(platform, 32), fresh(platform, 12), 12)", "chachaBytes(fresh(platform, 32), new Uint8Array(12), 12)"]]],
   ["second outputs call permitted", [[C, "if (used >= 1) throw", "if (used >= 2) throw"]]],
+  ["outputs called with another argument", [[C, "if (raw !== null) throw", "if (raw === undefined) throw"]]],
   ["forgotten sticky failure", [[C, "if (failure) throw failure;", "if (false) throw failure;"]]],
   ["answer above int32 accepted", [[C, "raw > INT32_MAX)", "raw > INT32_MAX + 1)"]]],
   ["fractional answer accepted", [[C, "!Number.isInteger(raw) || ", ""]]],

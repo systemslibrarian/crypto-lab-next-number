@@ -54,7 +54,10 @@ describe('next-output challenger', () => {
 
   it('shows the first two outputs and scores only the third', async () => {
     const game = await createNextChallenge('java', seeded(1));
-    const { outputs } = await game.oracles.outputs(null) as { outputs: number[] };
+    const view = await game.oracles.outputs(null) as { generator: string; outputs: number[] };
+    const { outputs } = view;
+    // Nothing but the generator's name and the first two outputs reaches the program.
+    expect(view).toEqual({ generator: 'java', outputs: [outputs[0], outputs[1]] });
     const record = (await createNextChallenge('java', seeded(1)).then((g) => g.finish(0))).record as { outputs: number[] };
     expect(outputs).toEqual(record.outputs.slice(0, 2));
     expect((await game.finish(record.outputs[2])).won).toBe(true);
@@ -68,12 +71,12 @@ describe('next-output challenger', () => {
     await expect(game.oracles.outputs(null)).rejects.toThrow('This game shows its outputs once.');
     await expect(game.oracles.outputs(null)).rejects.toThrow('This game shows its outputs once.');
     const g2 = await createNextChallenge('toy', seeded(3));
-    await expect(g2.oracles.outputs(1)).rejects.toThrow('Call outputs(null).');
-    await expect(g2.oracles.outputs(null)).rejects.toThrow('Call outputs(null).');
+    await expect(g2.oracles.outputs(1)).rejects.toThrow('Call outputs(None).');
+    await expect(g2.oracles.outputs(null)).rejects.toThrow('Call outputs(None).');
   });
 
   it('accepts only an int32 answer', async () => {
-    for (const bad of [1.5, 2 ** 31, -(2 ** 31) - 1, '5', null, NaN]) {
+    for (const bad of [1.5, 2 ** 31, -(2 ** 31) - 1, '5', null, NaN, true, [5], Uint8Array.of(5)]) {
       const g = await createNextChallenge('toy', seeded(4));
       expect(() => g.parseResult(bad)).toThrow('Return the next output as an integer from -2147483648 to 2147483647.');
     }
@@ -129,7 +132,7 @@ describe('next-output challenger', () => {
       won: true,
       title: 'Next output predicted exactly',
       detail: `The third output was ${c}.`,
-      queries: [{ method: 'outputs', input: 'null', output: `${a}, ${b}` }],
+      queries: [{ method: 'outputs', input: 'None', output: `${a}, ${b}` }],
       record: { generator: 'java', outputs: [a, b, c] },
     });
     const loss = await createNextChallenge('java', seeded(8));
