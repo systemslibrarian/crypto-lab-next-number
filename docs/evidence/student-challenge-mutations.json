@@ -1,13 +1,13 @@
 {
-  "recordedAt": "2026-12-24T10:48:14.666Z",
-  "baselinePassed": 14,
+  "recordedAt": "2026-12-24T12:21:39.022Z",
+  "baselinePassed": 15,
   "baselineBuildPassed": true,
   "validationCommand": "npm run build",
   "sources": {
     "src/challenge/next-output.ts": "56c6c100e5655e58c5c4e45cdbee4ef57ba9019b409f59432fc772a5cee5075b"
   },
   "testsSha256": {
-    "src/challenge/next-output.test.ts": "620e8e277e8cd174af8fb4fe586c0f23e3dcf08428d8d288c3fac2bbd402673c"
+    "src/challenge/next-output.test.ts": "50712f61e4c92a5d009b0332537e643719297b7b8a839cb6e44a7d2301fec790"
   },
   "runnerSha256": "c7b37a12501ff11e8a713773190e435c7bf0247c9ca6cf2461ca1e1fc264e0a8",
   "sharedRunner": {
@@ -19,7 +19,7 @@
       "name": "scorer accepts every answer",
       "owner": "next-output challenger shows the first two outputs and scores only the third",
       "failureMessages": [
-        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/next-number-challenge-mutations-bqUQDV/src/challenge/next-output.test.ts:62:54\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/next-number-challenge-mutations-O6JeQx/src/challenge/next-output.test.ts:62:54\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "next-output challenger reports the result, the call and the three outputs after the game",
@@ -38,7 +38,7 @@
       "name": "scores the second output",
       "owner": "next-output challenger shows the first two outputs and scores only the third",
       "failureMessages": [
-        "AssertionError: expected false to be true // Object.is equality\n    at /tmp/next-number-challenge-mutations-bqUQDV/src/challenge/next-output.test.ts:60:56\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected false to be true // Object.is equality\n    at /tmp/next-number-challenge-mutations-O6JeQx/src/challenge/next-output.test.ts:60:56\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "next-output challenger reports the result, the call and the three outputs after the game",
@@ -57,7 +57,7 @@
       "name": "shows the scored output",
       "owner": "next-output challenger shows the first two outputs and scores only the third",
       "failureMessages": [
-        "AssertionError: expected [ -20483744, -315414079 ] to deeply equal [ -1527673135, -20483744 ]\n    at /tmp/next-number-challenge-mutations-bqUQDV/src/challenge/next-output.test.ts:59:21\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected [ -20483744, -315414079 ] to deeply equal [ -1527673135, -20483744 ]\n    at /tmp/next-number-challenge-mutations-O6JeQx/src/challenge/next-output.test.ts:59:21\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "worked programs the public rule predicts every toy game",
@@ -75,7 +75,7 @@
       "name": "biased toy seed",
       "owner": "next-output challenger draws a uniform toy seed by rejection and steps the exhibit’s rule",
       "failureMessages": [
-        "AssertionError: expected +0 to be 2345 // Object.is equality\n    at /tmp/next-number-challenge-mutations-bqUQDV/src/challenge/next-output.test.ts:34:59\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/labs/crypto-lab-next-number/node_modules"
+        "AssertionError: expected +0 to be 2345 // Object.is equality\n    at /tmp/next-number-challenge-mutations-O6JeQx/src/challenge/next-output.test.ts:34:59\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/labs/crypto-lab-next-number/node_modules"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
@@ -89,7 +89,7 @@
       "name": "toy third output steps from the wrong state",
       "owner": "next-output challenger draws a uniform toy seed by rejection and steps the exhibit’s rule",
       "failureMessages": [
-        "AssertionError: expected [ 112, 2359, 2359 ] to deeply equal [ 112, 2359, 9546 ]\n    at /tmp/next-number-challenge-mutations-bqUQDV/src/challenge/next-output.test.ts:36:23\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/labs/crypto-lab-next"
+        "AssertionError: expected [ 112, 2359, 2359 ] to deeply equal [ 112, 2359, 9546 ]\n    at /tmp/next-number-challenge-mutations-O6JeQx/src/challenge/next-output.test.ts:36:23\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/labs/crypto-lab-next"
       ],
       "otherFailures": [
         "worked programs the public rule predicts every toy game",
@@ -106,7 +106,7 @@
       "name": "Java seed of 40 bits",
       "owner": "next-output challenger gives three consecutive nextInt() values from a 48-bit seed",
       "failureMessages": [
-        "AssertionError: expected [ 230172958, -540920395, 1420126531 ] to deeply equal [ 2058889502, 1220687285, 161835331 ]\n    at /tmp/next-number-challenge-mutations-bqUQDV/src/challenge/next-output.test.ts:42:49\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file"
+        "AssertionError: expected [ 230172958, -540920395, 1420126531 ] to deeply equal [ 2058889502, 1220687285, 161835331 ]\n    at /tmp/next-number-challenge-mutations-O6JeQx/src/challenge/next-output.test.ts:42:49\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
@@ -120,7 +120,7 @@
       "name": "ChaCha20 words read big-endian",
       "owner": "next-output challenger gives the first three little-endian words of RFC 8439 ChaCha20",
       "failureMessages": [
-        "AssertionError: expected [ -1857183969, -1192261229, 927653793 ] to deeply equal [ -1857183969, -1192261229, …(1) ]\n    at /tmp/next-number-challenge-mutations-bqUQDV/src/challenge/next-output.test.ts:50:57\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:"
+        "AssertionError: expected [ -1857183969, -1192261229, 927653793 ] to deeply equal [ -1857183969, -1192261229, …(1) ]\n    at /tmp/next-number-challenge-mutations-O6JeQx/src/challenge/next-output.test.ts:50:57\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
@@ -134,7 +134,7 @@
       "name": "ChaCha20 under a fixed nonce",
       "owner": "next-output challenger gives the first three little-endian words of RFC 8439 ChaCha20",
       "failureMessages": [
-        "AssertionError: expected [ 2022834420, 1106684503, -1167985388 ] to deeply equal [ -1857183969, -1192261229, …(1) ]\n    at /tmp/next-number-challenge-mutations-bqUQDV/src/challenge/next-output.test.ts:50:57\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:"
+        "AssertionError: expected [ 2022834420, 1106684503, -1167985388 ] to deeply equal [ -1857183969, -1192261229, …(1) ]\n    at /tmp/next-number-challenge-mutations-O6JeQx/src/challenge/next-output.test.ts:50:57\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:"
       ],
       "otherFailures": [
         "next-output challenger draws every game from crypto.getRandomValues by default"
@@ -150,7 +150,7 @@
       "name": "second outputs call permitted",
       "owner": "next-output challenger shows outputs once, refuses other arguments, and the failure is fatal",
       "failureMessages": [
-        "Error: promise resolved \"{ outputs: [ 6389, 4176 ] }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/labs/crypto-lab-next-number/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/labs/crypto-lab-next-number/node_modules/chai/index.js:1696:22)\n    at /tmp/next-number-challenge-mutations-bqUQDV/src/challenge/next-output.test.ts:68:45\n    at process.pro"
+        "Error: promise resolved \"{ outputs: [ 6389, 4176 ] }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/labs/crypto-lab-next-number/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/labs/crypto-lab-next-number/node_modules/chai/index.js:1696:22)\n    at /tmp/next-number-challenge-mutations-O6JeQx/src/challenge/next-output.test.ts:68:45\n    at process.pro"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
@@ -164,7 +164,7 @@
       "name": "forgotten sticky failure",
       "owner": "next-output challenger shows outputs once, refuses other arguments, and the failure is fatal",
       "failureMessages": [
-        "Error: promise resolved \"{ outputs: [ 3086, 4813 ] }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/labs/crypto-lab-next-number/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/labs/crypto-lab-next-number/node_modules/chai/index.js:1696:22)\n    at /tmp/next-number-challenge-mutations-bqUQDV/src/challenge/next-output.test.ts:72:43\n    at process.pro"
+        "Error: promise resolved \"{ outputs: [ 3086, 4813 ] }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/labs/crypto-lab-next-number/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/labs/crypto-lab-next-number/node_modules/chai/index.js:1696:22)\n    at /tmp/next-number-challenge-mutations-O6JeQx/src/challenge/next-output.test.ts:72:43\n    at process.pro"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
@@ -178,7 +178,7 @@
       "name": "answer above int32 accepted",
       "owner": "next-output challenger accepts only an int32 answer",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/labs/crypto-lab-next-number/node_modules/chai/index.js:1737:25)\n    at /tmp/next-number-challenge-mutations-bqUQDV/src/challenge/next-output.test.ts:78:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:"
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/labs/crypto-lab-next-number/node_modules/chai/index.js:1737:25)\n    at /tmp/next-number-challenge-mutations-O6JeQx/src/challenge/next-output.test.ts:78:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
@@ -192,7 +192,7 @@
       "name": "fractional answer accepted",
       "owner": "next-output challenger accepts only an int32 answer",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/labs/crypto-lab-next-number/node_modules/chai/index.js:1737:25)\n    at /tmp/next-number-challenge-mutations-bqUQDV/src/challenge/next-output.test.ts:78:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:"
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/labs/crypto-lab-next-number/node_modules/chai/index.js:1737:25)\n    at /tmp/next-number-challenge-mutations-O6JeQx/src/challenge/next-output.test.ts:78:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
@@ -206,7 +206,7 @@
       "name": "scored with a query outstanding",
       "owner": "next-output challenger rejects a result while a query is outstanding, and closes after finish",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/labs/crypto-lab-next-number/node_modules/chai/index.js:1737:25)\n    at /tmp/next-number-challenge-mutations-bqUQDV/src/challenge/next-output.test.ts:88:34\n    at process.processTicksAndRejections (node:internal/process/task_queues:"
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/labs/crypto-lab-next-number/node_modules/chai/index.js:1737:25)\n    at /tmp/next-number-challenge-mutations-O6JeQx/src/challenge/next-output.test.ts:88:34\n    at process.processTicksAndRejections (node:internal/process/task_queues:"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
@@ -220,7 +220,7 @@
       "name": "game stays open after finish",
       "owner": "next-output challenger rejects a result while a query is outstanding, and closes after finish",
       "failureMessages": [
-        "Error: promise resolved \"{ outputs: [ 1261130707, 997544194 ] }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/labs/crypto-lab-next-number/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/labs/crypto-lab-next-number/node_modules/chai/index.js:1696:22)\n    at /tmp/next-number-challenge-mutations-bqUQDV/src/challenge/next-output.test.ts:91:43\n    at "
+        "Error: promise resolved \"{ outputs: [ 1261130707, 997544194 ] }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/labs/crypto-lab-next-number/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/labs/crypto-lab-next-number/node_modules/chai/index.js:1696:22)\n    at /tmp/next-number-challenge-mutations-O6JeQx/src/challenge/next-output.test.ts:91:43\n    at "
       ],
       "otherFailures": [],
       "typecheckPassed": true,
@@ -234,7 +234,7 @@
       "name": "answer below int32 accepted",
       "owner": "next-output challenger accepts only an int32 answer",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/labs/crypto-lab-next-number/node_modules/chai/index.js:1737:25)\n    at /tmp/next-number-challenge-mutations-bqUQDV/src/challenge/next-output.test.ts:78:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:"
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/labs/crypto-lab-next-number/node_modules/chai/index.js:1737:25)\n    at /tmp/next-number-challenge-mutations-O6JeQx/src/challenge/next-output.test.ts:78:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
@@ -248,7 +248,7 @@
       "name": "default seeds are all zero bytes",
       "owner": "next-output challenger draws every game from crypto.getRandomValues by default",
       "failureMessages": [
-        "AssertionError: expected [] to deeply equal [ 6 ]\n    at /tmp/next-number-challenge-mutations-bqUQDV/src/challenge/next-output.test.ts:111:44\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected [] to deeply equal [ 6 ]\n    at /tmp/next-number-challenge-mutations-O6JeQx/src/challenge/next-output.test.ts:111:44\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
@@ -262,7 +262,7 @@
       "name": "a loss is titled as a win",
       "owner": "next-output challenger reports the result, the call and the three outputs after the game",
       "failureMessages": [
-        "AssertionError: expected { won: false, …(4) } to deeply equal { won: false, …(4) }\n    at /tmp/next-number-challenge-mutations-bqUQDV/src/challenge/next-output.test.ts:136:34\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected { won: false, …(4) } to deeply equal { won: false, …(4) }\n    at /tmp/next-number-challenge-mutations-O6JeQx/src/challenge/next-output.test.ts:136:34\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
@@ -276,7 +276,7 @@
       "name": "record repeats the second output as the third",
       "owner": "next-output challenger reports the result, the call and the three outputs after the game",
       "failureMessages": [
-        "AssertionError: expected { won: true, …(4) } to deeply equal { won: true, …(4) }\n    at /tmp/next-number-challenge-mutations-bqUQDV/src/challenge/next-output.test.ts:128:33\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected { won: true, …(4) } to deeply equal { won: true, …(4) }\n    at /tmp/next-number-challenge-mutations-O6JeQx/src/challenge/next-output.test.ts:128:33\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/labs/crypto-lab-next-number/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "next-output challenger shows the first two outputs and scores only the third",
@@ -290,7 +290,7 @@
       "killed": true
     }
   ],
-  "restoredPassed": 14,
+  "restoredPassed": 15,
   "restored": true,
   "allKilled": true
 }
