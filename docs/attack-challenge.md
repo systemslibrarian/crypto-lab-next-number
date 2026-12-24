@@ -12,6 +12,11 @@ This is a prediction game, scored exactly.
 2. The program calls `outputs(null)` once and receives the first two outputs.
 3. It returns one integer, and **wins if it equals the third output.**
 
+The answer must be an ordinary JavaScript Number from −2147483648 to
+2147483647; a BigInt has to be converted with `Number(...)` first. A wrong type,
+a second `outputs` call, an error in the program or a game longer than 2 seconds
+stops the batch. That game is recorded as an error, not as a loss.
+
 | Exercise | Generator | What one output shows |
 |---|---|---|
 | Toy | exhibit 1's s → 21·s + 7 mod 10000 | the whole state |
@@ -41,12 +46,19 @@ which no batch can establish.
   own `JavaRandom`, from a 48-bit seed.
 - **ChaCha20.** The control returns the first three little-endian words of
   the lab's own `chachaBytes`, under the drawn key and nonce.
+- **Fixed answers from outside the lab.** The Java and ChaCha20 games are also
+  compared with outputs computed by the JDK's own `Random` and by Python's
+  `cryptography` package.
+- **Fresh randomness.** Every game draws its seed from `crypto.getRandomValues`.
 - **What the program sees.** It sees only the first two outputs, and only the
   third is scored.
+- **The result shown after a game.** Its title, its text, the list of calls and
+  the exported record match what happened.
 - **The rules.** There is one `outputs` call, and failures are sticky. Answers
   must be int32 integers. No answer is scored while a query is outstanding.
-- **The worked programs.** They meet the predictions on seeded games.
+- **The worked programs.** They meet the predictions on seeded games. The toy
+  rule wins from all 10,000 starting states, and the starter wins from none.
 
-`npm run test:student-mutations` applies 14 mutations to the challenger. Each
+`npm run test:student-mutations` applies 18 mutations to the challenger. Each
 must be caught by its named owning assertion. The evidence is in
 `docs/evidence/student-challenge-mutations.json` and in each CI run's artifact.

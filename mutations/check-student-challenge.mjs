@@ -38,6 +38,10 @@ const owners = {
   "fractional answer accepted": "accepts only an int32 answer",
   "scored with a query outstanding": "rejects a result while a query is outstanding, and closes after finish",
   "game stays open after finish": "rejects a result while a query is outstanding, and closes after finish",
+  "answer below int32 accepted": "accepts only an int32 answer",
+  "default seeds are all zero bytes": "draws every game from crypto.getRandomValues by default",
+  "a loss is titled as a win": "reports the result, the call and the three outputs after the game",
+  "record repeats the second output as the third": "reports the result, the call and the three outputs after the game",
 };
 
 /** [name, [[file, before, after], ...]] — each anchor must occur exactly once. */
@@ -56,6 +60,10 @@ const mutations = [
   ["fractional answer accepted", [[C, "!Number.isInteger(raw) || ", ""]]],
   ["scored with a query outstanding", [[C, "if (pending !== 0) return fail(", "if (false) return fail("]]],
   ["game stays open after finish", [[C, "if (closed) throw new Error('This game is already closed.');", "if (closed && failure) throw new Error('This game is already closed.');"]]],
+  ["answer below int32 accepted", [[C, "raw < INT32_MIN ", "raw < INT32_MIN - 1 "]]],
+  ["default seeds are all zero bytes", [[C, "randomBytes: (n) => crypto.getRandomValues(new Uint8Array(n))", "randomBytes: (n) => new Uint8Array(n)"]]],
+  ["a loss is titled as a win", [[C, "title: won ? 'Next output predicted exactly' : 'Not the next output',", "title: 'Next output predicted exactly',"]]],
+  ["record repeats the second output as the third", [[C, "record: { generator, outputs: [first, second, third] },", "record: { generator, outputs: [first, second, second] },"]]],
 ];
 
 const evidence = {

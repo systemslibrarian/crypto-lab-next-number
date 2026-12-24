@@ -61,18 +61,27 @@ test.describe('student attack challenge', () => {
   test('invalid calls and answers abort the batch', async ({ page }) => {
     await boot(page, 'dark');
     await select(page, 'next-toy');
-    for (const code of [
-      "async function attack(oracle) { await oracle.outputs(null); return 1.5; }",
-      "async function attack(oracle) { await oracle.outputs(null); await oracle.outputs(null); return 0; }",
-      "async function attack(oracle) { try { await oracle.outputs(1); } catch {} return 0; }"
-    ]) {
+    // Each stopped batch must say why, in the words the challenger or the runner uses.
+    for (const [code, message] of [
+      ["async function attack(oracle) { await oracle.outputs(null); return 1.5; }", 'Return the next output as an integer from -2147483648 to 2147483647.'],
+      ["async function attack(oracle) { await oracle.outputs(null); await oracle.outputs(null); return 0; }", 'This game shows its outputs once.'],
+      ["async function attack(oracle) { try { await oracle.outputs(1); } catch {} return 0; }", 'Call outputs(null).'],
+      ["async function attack(oracle) { await oracle.outputs(null); return 5n; }", 'unsupported value type'],
+    ] as const) {
       await page.locator('#student-code').fill(code);
       await page.locator('#student-run').click();
       await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error');
+      await expect(page.locator('#student-state')).toContainText(message);
       await expect(page.locator('#student-completed')).toHaveText('0');
       await expect(page.locator('#student-errors')).toHaveText('1');
       await expect(page.locator('#student-export')).toBeDisabled();
     }
+    // The rules promise a 2-second limit per game.
+    await page.locator('#student-code').fill('async function attack(oracle) { await oracle.outputs(null); while (true) {} }');
+    await page.locator('#student-run').click();
+    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 15_000 });
+    await expect(page.locator('#student-state')).toContainText('exceeded its 2000 ms time limit');
+    await expect(page.locator('#student-errors')).toHaveText('1');
   });
 
   for (const viewport of [{ width: 1280, height: 900 }, NARROW]) {

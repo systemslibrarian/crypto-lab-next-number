@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { JavaRandom } from '../gen/javaRandom';
 import { toyNext } from '../gen/toyDecimal';
 import { chachaBytes } from '../gen/chacha';
 import { createNextChallenge, drawOutputs, toySeed, type Generator, type NextPlatform } from './next-output';
-import { JAVA_SEARCH_ATTACK, TOY_RULE_ATTACK } from '../student-challenge';
+import { JAVA_SEARCH_ATTACK, TOY_RULE_ATTACK, nextExercises } from '../student-challenge';
 
 function seeded(seed: number): NextPlatform {
   let a = seed >>> 0;
@@ -40,12 +40,16 @@ describe('next-output challenger', () => {
     const seed = [1, 2, 3, 4, 5, 6];
     const g = new JavaRandom(0x010203040506n);
     expect(drawOutputs('java', scripted(seed))).toEqual([g.nextInt(), g.nextInt(), g.nextInt()]);
+    // The same seed in the JDK's own java.util.Random.
+    expect(drawOutputs('java', scripted(seed))).toEqual([2058889502, 1220687285, 161835331]);
   });
 
   it('gives the first three little-endian words of RFC 8439 ChaCha20', () => {
     const key = new Array(32).fill(7), nonce = new Array(12).fill(9);
     const view = new DataView(chachaBytes(Uint8Array.from(key), Uint8Array.from(nonce), 12).buffer);
     expect(drawOutputs('chacha', scripted(key, nonce))).toEqual([0, 4, 8].map((o) => view.getInt32(o, true)));
+    // The same key and nonce, counter 0, in Python's cryptography package.
+    expect(drawOutputs('chacha', scripted(key, nonce))).toEqual([-1857183969, -1192261229, -1579201993]);
   });
 
   it('shows the first two outputs and scores only the third', async () => {
@@ -75,6 +79,7 @@ describe('next-output challenger', () => {
     }
     const g = await createNextChallenge('toy', seeded(4));
     expect(g.parseResult(-(2 ** 31))).toBe(-(2 ** 31));
+    expect(g.parseResult(2 ** 31 - 1)).toBe(2 ** 31 - 1);
   });
 
   it('rejects a result while a query is outstanding, and closes after finish', async () => {
@@ -84,12 +89,75 @@ describe('next-output challenger', () => {
     const g2 = await createNextChallenge('chacha', seeded(6));
     await g2.finish(0);
     await expect(g2.oracles.outputs(null)).rejects.toThrow('This game is already closed.');
+    const g3 = await createNextChallenge('chacha', seeded(7));
+    g3.dispose?.();
+    await expect(g3.oracles.outputs(null)).rejects.toThrow('This game is already closed.');
+  });
+
+  it('draws every game from crypto.getRandomValues by default', async () => {
+    const draws: string[] = [];
+    const real = crypto.getRandomValues.bind(crypto);
+    const spy = vi.spyOn(crypto, 'getRandomValues').mockImplementation((array) => {
+      const out = real(array);
+      draws.push(Array.from(out as unknown as Uint8Array).join());
+      return out;
+    });
+    try {
+      const seeds = { java: [6], chacha: [32, 12] } as const;
+      for (const generator of ['java', 'chacha'] as const) {
+        draws.length = 0;
+        const first = (await (await createNextChallenge(generator)).finish(0)).record as { outputs: number[] };
+        const drawn = draws.map((d) => d.split(',').map(Number));
+        expect(drawn.map((d) => d.length)).toEqual([...seeds[generator]]);
+        expect(first.outputs).toEqual(drawOutputs(generator, scripted(...drawn)));
+        const second = (await (await createNextChallenge(generator)).finish(0)).record as { outputs: number[] };
+        expect(second.outputs).not.toEqual(first.outputs);
+      }
+      draws.length = 0;
+      await createNextChallenge('toy');
+      expect(draws.length).toBeGreaterThan(0);
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  it('reports the result, the call and the three outputs after the game', async () => {
+    const [a, b, c] = drawOutputs('java', seeded(8));
+    const win = await createNextChallenge('java', seeded(8));
+    await win.oracles.outputs(null);
+    expect(await win.finish(c)).toEqual({
+      won: true,
+      title: 'Next output predicted exactly',
+      detail: `The third output was ${c}.`,
+      queries: [{ method: 'outputs', input: 'null', output: `${a}, ${b}` }],
+      record: { generator: 'java', outputs: [a, b, c] },
+    });
+    const loss = await createNextChallenge('java', seeded(8));
+    expect(await loss.finish(b)).toEqual({
+      won: false,
+      title: 'Not the next output',
+      detail: `You answered ${b}; the third output was ${c}.`,
+      queries: [],
+      record: { generator: 'java', outputs: [a, b, c] },
+    });
   });
 });
 
 describe('worked programs', () => {
   it('the public rule predicts every toy game', async () => {
     expect(await wins('toy', TOY_RULE_ATTACK, 30, 100)).toBe(30);
+  });
+  it('from all 10,000 toy states the rule wins and the starter loses', async () => {
+    const rule = compile(TOY_RULE_ATTACK), starter = compile(nextExercises[0].starter);
+    let ruleWins = 0, starterWins = 0;
+    for (let state = 0; state < 10000; state++) {
+      const seed = [state >> 8, state & 0xff];
+      for (const [attack, count] of [[rule, () => ruleWins++], [starter, () => starterWins++]] as const) {
+        const game = await createNextChallenge('toy', scripted(seed));
+        if ((await game.finish(game.parseResult(await attack(game.oracles)))).won) count();
+      }
+    }
+    expect([ruleWins, starterWins]).toEqual([10000, 0]);
   });
   it('the 2^16 search predicts every java game', async () => {
     expect(await wins('java', JAVA_SEARCH_ATTACK, 20, 200)).toBe(20);

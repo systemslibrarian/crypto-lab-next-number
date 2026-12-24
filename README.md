@@ -24,7 +24,7 @@ naming the third exactly.
   1 game in 65,000; the toy rule scores 0.
 - **ChaCha20 control:** both programs score 0.
 
-The game, the predictions and the checker's 14 tested mutations are in
+The game, the predictions and the checker's 18 tested mutations are in
 [docs/attack-challenge.md](docs/attack-challenge.md).
 
 ## When to Use It

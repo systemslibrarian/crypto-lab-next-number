@@ -25,12 +25,13 @@ export const JAVA_SEARCH_ATTACK = `async function attack(oracle) {
 
 const starter = `async function attack(oracle) {
   // await oracle.outputs(null) → { outputs: [first, second] }, once.
-  // Return the third output exactly, as an integer.
+  // Return the third output exactly, as an integer. If you compute with
+  // BigInt (such as 5n), convert the answer with Number(...) first.
   const { outputs: [a, b] } = await oracle.outputs(null);
   return b;   // replace with your own prediction
 }`;
 
-const apiHint = 'async function attack(oracle) → the third output, an integer. await oracle.outputs(null) → { outputs: [first, second] }, once.';
+const apiHint = 'async function attack(oracle) → the third output, as an integer Number (not a BigInt). await oracle.outputs(null) → { outputs: [first, second] }, once.';
 
 function exercise(id: string, generator: Generator, label: string, description: string, worked: StudentExercise<number>['worked']): StudentExercise<number> {
   return {
@@ -59,7 +60,7 @@ export const nextExercises: readonly StudentExercise<number>[] = [
       explanation: 'Hiding 16 bits costs the attacker 65,536 tries, a fraction of a second. Java’s own documentation says Random is not cryptographically secure.',
     }),
   exercise('next-chacha', 'chacha', 'Control: ChaCha20 keystream (RFC 8439)',
-    'The same interface over 32-bit words of real ChaCha20 output, under a fresh random key and nonce: the control of exhibit 4.',
+    'The same interface over signed 32-bit words of real ChaCha20 output, under a fresh random key and nonce: the control of exhibit 4.',
     {
       source: JAVA_SEARCH_ATTACK,
       title: 'The Java search against ChaCha20',
@@ -78,7 +79,7 @@ export function mountNextChallenge(after: HTMLElement): void {
     heading: 'Attack Challenge: predict the next output',
     kicker: 'WRITE, PREDICT, TEST',
     intro: 'Write your own predictor in JavaScript. Each game shows it two outputs of a freshly seeded generator; it must name the third exactly. Predict how often it succeeds, then try the same program on the ChaCha20 control.',
-    rules: 'Each game seeds the generator from crypto.getRandomValues. Your program sees two outputs and returns one integer. A win means it equals the third output; the shared runner calls this a forgery-style success rate. A malformed answer, a second outputs call, an exception or a timeout aborts the batch.',
+    rules: 'Each game seeds the generator from crypto.getRandomValues. Your program sees two outputs and returns one integer. A win means it equals the third output. The results panel is shared with other labs and speaks of a forgery, a message and a tag; here those words mean only that your integer equals the third output. An answer that is not an integer from −2147483648 to 2147483647, a second outputs call, an error in your program, or a game longer than 2 seconds stops the batch. That game is recorded as an error, not as a loss.',
     classroom: {
       title: 'A classroom experiment',
       steps: [
