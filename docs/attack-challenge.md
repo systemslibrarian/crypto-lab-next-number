@@ -29,8 +29,14 @@ stops the batch. That game is recorded as an error, not as a loss.
 |---|---|---|
 | Apply the rule: (21·b + 7) mod 10000 | Toy | 1 |
 | Same program | Java | 0 |
-| Search the 2^16 hidden low bits | Java | ≈ 1: a false candidate turns up with probability about 2^−16 per game |
+| Search the 2^16 hidden low bits | Java | 1: only the true low bits reproduce the second output |
 | Either program | ChaCha20 | 0, up to about 2^−32 per game |
+
+**Why the Java search never picks a wrong state.** Two states that give the same first
+output differ by some d with 1 ≤ d < 2^16. After one step they differ by
+0x5DEECE66D·d mod 2^48, and the same second output needs a difference below 2^16. Over
+all 65,535 values of d the smallest difference is 1,004,285,185, so it never happens.
+The unit tests repeat this check.
 
 The ChaCha20 row shows only that these programs fail. ChaCha20's
 unpredictability is a computational assumption about every efficient program,
@@ -49,6 +55,8 @@ which no batch can establish.
 - **Fixed answers from outside the lab.** The Java and ChaCha20 games are also
   compared with outputs computed by the JDK's own `Random` and by Python's
   `cryptography` package.
+- **One state for each pair of Java outputs.** All 65,535 possible differences
+  of the hidden bits are checked; none gives the same second output.
 - **Fresh randomness.** Every game draws its seed from `crypto.getRandomValues`.
 - **What the program sees.** It sees only the first two outputs, and only the
   third is scored.

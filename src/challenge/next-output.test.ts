@@ -162,6 +162,18 @@ describe('worked programs', () => {
   it('the 2^16 search predicts every java game', async () => {
     expect(await wins('java', JAVA_SEARCH_ATTACK, 20, 200)).toBe(20);
   });
+  it('two Java outputs fit only one state, so the search never picks a wrong one', () => {
+    // States with the same first output differ by d < 2^16; the same second output needs a next difference below 2^16.
+    const size = 1n << 48n;
+    let smallest = size;
+    for (let d = 1n; d < 65536n; d++) {
+      const next = (d * 0x5deece66dn) % size;
+      const gap = next < size - next ? next : size - next;
+      if (gap < smallest) smallest = gap;
+    }
+    expect(smallest).toBe(1_004_285_185n);
+    expect(smallest >= 65536n).toBe(true);
+  });
   it('the toy rule loses every java game', async () => {
     expect(await wins('java', TOY_RULE_ATTACK, 20, 300)).toBe(0);
   });

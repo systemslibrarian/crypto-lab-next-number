@@ -20,8 +20,8 @@ shows the program two outputs of a freshly seeded generator; it wins only by
 naming the third exactly.
 
 - **Toy decimal generator:** applying the public rule wins every game.
-- **java.util.Random:** a 2^16 search of the hidden low bits wins all but about
-  1 game in 65,000; the toy rule scores 0.
+- **java.util.Random:** a 2^16 search of the hidden low bits wins every game,
+  because two outputs fit only one state; the toy rule scores 0.
 - **ChaCha20 control:** both programs score 0.
 
 The game, the predictions and the checker's 18 tested mutations are in

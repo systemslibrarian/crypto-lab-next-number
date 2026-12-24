@@ -56,7 +56,7 @@ export const nextExercises: readonly StudentExercise<number>[] = [
     {
       source: JAVA_SEARCH_ATTACK,
       title: 'Search the 65,536 hidden low bits',
-      prediction: 'Success ≈ 1. The true low bits always match. A wrong candidate that also reproduces the second output turns up with probability about 2^16 / 2^32 = 2^−16 per game, so failures are about 1 in 65,000. The toy program scores 0 here.',
+      prediction: 'Success 1. The true low bits always match, and no other low bits reproduce the second output: a check of all 65,535 possible differences shows it. The toy program scores 0 here.',
       explanation: 'Hiding 16 bits costs the attacker 65,536 tries, a fraction of a second. Java’s own documentation says Random is not cryptographically secure.',
     }),
   exercise('next-chacha', 'chacha', 'Control: ChaCha20 keystream (RFC 8439)',
