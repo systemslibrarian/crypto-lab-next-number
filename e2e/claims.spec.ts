@@ -74,3 +74,28 @@ test('chance-rate interpretation follows the displayed interval for the same gen
     await expect(page.locator('#game-out')).toContainText('50% chance rate');
   }
 });
+
+test('new inputs stop a run in progress, and its result never appears', async ({ page }) => {
+  await page.goto('./');
+  // Both clicks happen in one task, so the search cannot finish between them.
+  await page.evaluate(() => {
+    document.getElementById('java-break')!.click();
+    document.getElementById('java-new')!.click();
+  });
+  await expect(page.locator('#java-break')).toBeEnabled();
+  await expect(page.locator('#java-cancel')).toBeDisabled();
+  await page.locator('#game-kind').selectOption('java');
+  await page.evaluate(() => {
+    document.getElementById('game-run')!.click();
+    const trials = document.getElementById('game-trials') as HTMLInputElement;
+    trials.value = '40';
+    trials.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await expect(page.locator('#game-run')).toBeEnabled();
+  await page.waitForTimeout(3000);
+  await expect(page.locator('#java-out')).toHaveText('Retired: inputs changed. Run again.');
+  await expect(page.locator('#game-out')).toHaveText('Retired: inputs changed. Run again.');
+  // The next search belongs to the new outputs and finds their state.
+  await page.locator('#java-break').click();
+  await expect(page.locator('#java-out')).toContainText('Independent continuation matched all ten.');
+});

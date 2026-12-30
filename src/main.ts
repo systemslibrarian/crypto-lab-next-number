@@ -22,7 +22,10 @@ const el=(id:string)=>document.getElementById(id)!;
 let toy=Number(randomBelow(10000n)),java=new JavaRandom(randomBelow(1n<<48n)),challengeState=0n,observed:number[]=[],jworker:Worker|null=null,dworker:Worker|null=null,lworker:Worker|null=null,gworker:Worker|null=null;
 const retire=(id:string)=>{el(id).textContent='Retired: inputs changed. Run again.';el(id).className=''};
 function drawToy(){let s=toy;const numbers:number[]=[];for(let i=0;i<3;i++){s=toyNext(s);numbers.push(s)}el('toy-seq').textContent=`${numbers.map(n=>String(n).padStart(4,'0')).join('   →   ')}   →   ?`;}
-function resetJava(){java=new JavaRandom(randomBelow(1n<<48n));observed=[java.nextInt(),java.nextInt()];challengeState=java.state;(el('java-first') as HTMLInputElement).value=String(observed[0]);(el('java-second') as HTMLInputElement).value=String(observed[1]);retire('java-out')}
+function resetJava(){stopJava();java=new JavaRandom(randomBelow(1n<<48n));observed=[java.nextInt(),java.nextInt()];challengeState=java.state;(el('java-first') as HTMLInputElement).value=String(observed[0]);(el('java-second') as HTMLInputElement).value=String(observed[1]);retire('java-out')}
+// A run that is still working belongs to the old inputs. Stop it, so that its result cannot replace the notice.
+function stopJava(){if(!jworker)return;jworker.terminate();jworker=null;(el('java-cancel') as HTMLButtonElement).disabled=true;(el('java-break') as HTMLButtonElement).disabled=false}
+function stopGame(){if(!gworker)return;gworker.terminate();gworker=null;(el('game-cancel') as HTMLButtonElement).disabled=true;(el('game-run') as HTMLButtonElement).disabled=false}
 function makeWorker():Worker{return new Worker(new URL('./worker/jobs.ts',import.meta.url),{type:'module'})}
 function job<T>(handle:(result:T)=>void, progress:(n:number)=>void, type:'java'|'lattice'|'game',payload:object,assign:(worker:Worker|null)=>void){
  const w=makeWorker();assign(w);
@@ -37,8 +40,8 @@ function job<T>(handle:(result:T)=>void, progress:(n:number)=>void, type:'java'|
 el('toy-check').addEventListener('click',()=>{let s=toy;for(let i=0;i<4;i++)s=toyNext(s);const raw=(el('toy-guess') as HTMLInputElement).value;const answer=Number(raw);if(!/^\d{1,4}$/.test(raw)||answer>9999){el('toy-out').textContent='Enter a whole number from 0 to 9999.';return}el('toy-out').className=answer===s?'alarm':'warn';el('toy-out').textContent=answer===s?`ALARM — predicted ${String(s).padStart(4,'0')} using only the public rule.`:`Your ${answer} differs. Apply (21 × the third number + 7) mod 10000.`});
 el('toy-new').addEventListener('click',()=>{toy=Number(randomBelow(10000n));drawToy();retire('toy-out')});
 el('java-new').addEventListener('click',resetJava);
-for(const id of ['java-first','java-second'])el(id).addEventListener('input',()=>retire('java-out'));
-el('java-cancel').addEventListener('click',()=>{jworker?.terminate();jworker=null;el('java-out').textContent='Cancelled: partial search; no state claimed.';(el('java-cancel') as HTMLButtonElement).disabled=true;(el('java-break') as HTMLButtonElement).disabled=false});
+for(const id of ['java-first','java-second'])el(id).addEventListener('input',()=>{stopJava();retire('java-out')});
+el('java-cancel').addEventListener('click',()=>{stopJava();el('java-out').textContent='Cancelled: partial search; no state claimed.'});
 el('java-break').addEventListener('click',()=>{
  const inputs=['java-first','java-second'].map(id=>(el(id) as HTMLInputElement).value);
  if(inputs.some(v=>!/^[-]?\d+$/.test(v)||Number(v)<-2147483648||Number(v)>2147483647)){el('java-out').textContent='Enter two signed 32-bit integers (−2147483648 to 2147483647).';return}
@@ -71,9 +74,9 @@ el('lattice-run').addEventListener('click',()=>{
 });
 el('lattice-cancel').addEventListener('click',()=>{lworker?.terminate();lworker=null;el('lattice-out').textContent='Cancelled: partial sample is not a success rate.';(el('lattice-cancel') as HTMLButtonElement).disabled=true;(el('lattice-rate') as HTMLButtonElement).disabled=false});
 el('lattice-rate').addEventListener('click',()=>{(el('lattice-rate') as HTMLButtonElement).disabled=true;(el('lattice-cancel') as HTMLButtonElement).disabled=false;job<{wins:number;ambiguous:number;trials:number}>(r=>{(el('lattice-rate') as HTMLButtonElement).disabled=false;(el('lattice-cancel') as HTMLButtonElement).disabled=true;el('lattice-out').textContent=`Measured ${r.wins} exact recoveries in ${r.trials} random odd-multiplier trials (${(100*r.wins/r.trials).toFixed(1)}%); ${r.ambiguous} ambiguous. Odd means invertible modulo 2⁵¹². Lemma 3.7's ${allMultiplierGoodPercent.toFixed(4)}% lower bound ranges over all multipliers in S_q, not just this odd subset. Applied to the q/2 odd values without an additional distribution theorem, it gives only the conservative ${oddMultiplierGoodPercent.toFixed(3)}% lower bound. Neither percentage guarantees this 200-trial sample.`},n=>{el('lattice-out').textContent=n<0?'Trial failed.':`Completed ${n} / 200 trials…`},'lattice',{trials:200},w=>{lworker=w})});
-el('game-trials').addEventListener('input',()=>{el('trial-label').textContent=(el('game-trials') as HTMLInputElement).value;retire('game-out')});
-el('game-kind').addEventListener('change',()=>retire('game-out'));
-el('game-cancel').addEventListener('click',()=>{gworker?.terminate();gworker=null;el('game-out').textContent='Cancelled: no partial rate claimed.';(el('game-cancel') as HTMLButtonElement).disabled=true;(el('game-run') as HTMLButtonElement).disabled=false});
+el('game-trials').addEventListener('input',()=>{el('trial-label').textContent=(el('game-trials') as HTMLInputElement).value;stopGame();retire('game-out')});
+el('game-kind').addEventListener('change',()=>{stopGame();retire('game-out')});
+el('game-cancel').addEventListener('click',()=>{stopGame();el('game-out').textContent='Cancelled: no partial rate claimed.'});
 el('game-run').addEventListener('click',()=>{
  (el('game-run') as HTMLButtonElement).disabled=true;(el('game-cancel') as HTMLButtonElement).disabled=false;
  const kind=(el('game-kind') as HTMLSelectElement).value as Kind,trials=Number((el('game-trials') as HTMLInputElement).value);
